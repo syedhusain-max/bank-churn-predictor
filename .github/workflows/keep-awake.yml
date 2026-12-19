@@ -1,0 +1,75 @@
+name: Keep Streamlit app awake
+
+# Opens the live app in a real (headless) browser every 6 hours.
+# Streamlit's free hosting puts apps to sleep after ~12 hours with no visitors,
+# so a visit every 6 hours keeps it awake for recruiters.
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours (times are UTC)
+  workflow_dispatch:          # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: read
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # To keep more apps awake, add their links here, one per line.
+      APP_URLS: |
+        https://bank-churn-ai-predictor.streamlit.app/
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install a headless browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Visit each app and wake it if it is asleep
+        run: |
+          python - <<'EOF'
+          import os, sys
+          from playwright.sync_api import sync_playwright
+
+          def find_wake_button(page):
+              # The wake-up button can be on the page itself or inside a frame.
+              for frame in page.frames:
+                  btn = frame.get_by_role("button", name="get this app back up")
+                  if btn.count() > 0:
+                      return btn.first
+              return None
+
+          urls = [u.strip() for u in os.environ["APP_URLS"].splitlines() if u.strip()]
+          problems = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for url in urls:
+                  page = browser.new_page()
+                  try:
+                      page.goto(url, wait_until="domcontentloaded", timeout=90_000)
+                      page.wait_for_timeout(10_000)
+                      wake = find_wake_button(page)
+                      if wake is not None:
+                          print(f"{url}: was asleep, clicking the wake-up button")
+                          wake.click()
+                          page.wait_for_timeout(90_000)
+                          if find_wake_button(page) is not None:
+                              problems.append(f"{url}: still asleep after clicking")
+                          else:
+                              print(f"{url}: awake now")
+                      else:
+                          print(f"{url}: already awake")
+                  except Exception as err:
+                      problems.append(f"{url}: {err}")
+                  finally:
+                      page.close()
+              browser.close()
+
+          if problems:
+              print("PROBLEMS:\n" + "\n".join(problems))
+              sys.exit(1)
+          EOF
