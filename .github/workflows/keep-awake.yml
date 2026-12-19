@@ -19,6 +19,7 @@ jobs:
       # To keep more apps awake, add their links here, one per line.
       APP_URLS: |
         https://bank-churn-ai-predictor.streamlit.app/
+        https://card-fraud-ai.streamlit.app/
     steps:
       - uses: actions/setup-python@v5
         with:
