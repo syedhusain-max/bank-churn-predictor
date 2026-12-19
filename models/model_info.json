@@ -1,0 +1,29 @@
+{
+  "features": [
+    "CreditScore",
+    "Age",
+    "Tenure",
+    "Balance",
+    "NumOfProducts",
+    "HasCrCard",
+    "IsActiveMember",
+    "EstimatedSalary",
+    "Gender_Male",
+    "Geography_France",
+    "Geography_Germany",
+    "Geography_Spain"
+  ],
+  "threshold": 0.5900356769561768,
+  "base_churn_rate": 0.2037142857142857,
+  "xgboost_version": "3.4.1",
+  "test_metrics": {
+    "roc_auc": 0.874051718224844,
+    "pr_auc": 0.7380770704309001,
+    "precision": 0.6098265895953757,
+    "recall": 0.6918032786885245,
+    "f1": 0.6482334869431644,
+    "threshold": 0.5900356769561768
+  },
+  "capture_top10": 0.42950819672131146,
+  "capture_top20": 0.6459016393442623
+}
