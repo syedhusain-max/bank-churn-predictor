@@ -3,7 +3,7 @@
 **Predicts which bank customers are about to leave and explains, customer by customer, *why*, so a retention team knows who to call and what to offer.**
 
 [![Live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP.streamlit.app)
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-USERNAME/bank-churn-predictor/blob/main/notebooks/train_colab.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/syedhusain-max/bank-churn-predictor/blob/main/notebooks/train_colab.ipynb)
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![XGBoost](https://img.shields.io/badge/XGBoost-SHAP-green)
 
@@ -92,4 +92,4 @@ Python · pandas · scikit-learn · XGBoost · TensorFlow / Keras · SHAP · Mat
 
 Dataset: "Churn Modelling" on [Kaggle](https://www.kaggle.com/datasets/shrutimechlearn/churn-modelling). Only a 50-row sample, without names, is included here.
 
-Built by **Syed Mudassir Husain** · [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN)
+Built by **Syed Mudassir Husain** · [LinkedIn](https://www.linkedin.com/in/syedmudassirhusain)
