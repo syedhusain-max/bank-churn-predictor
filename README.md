@@ -2,7 +2,7 @@
 
 **Predicts which bank customers are about to leave and explains, customer by customer, *why*, so a retention team knows who to call and what to offer.**
 
-[![Live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://YOUR-APP.streamlit.app)
+[![Live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://bank-churn-ai-predictor.streamlit.app)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/syedhusain-max/bank-churn-predictor/blob/main/notebooks/train_colab.ipynb)
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![XGBoost](https://img.shields.io/badge/XGBoost-SHAP-green)
@@ -39,14 +39,15 @@ Winning a new bank customer costs far more than keeping an existing one. A churn
 
 ## Results (held-out test set)
 
-<!-- Paste outputs/RESULTS.md here after training -->
+Test set: 1,500 customers the models never saw during training (churn rate 20.3%).
+
 | Model | ROC-AUC | PR-AUC | Precision | Recall | F1 |
 |---|---|---|---|---|---|
-| Logistic regression | _fill in_ | | | | |
-| XGBoost | _fill in_ | | | | |
-| Neural network (Keras) | _fill in_ | | | | |
+| Logistic regression | 0.795 | 0.507 | 46.56% | 55.41% | 0.506 |
+| **XGBoost** | **0.874** | **0.738** | **60.98%** | **69.18%** | **0.648** |
+| Neural network (Keras) | 0.867 | 0.726 | 59.71% | 67.54% | 0.634 |
 
-**Business view:** contacting the riskiest 10% of customers reaches _X%_ of all churners.
+**Business view (XGBoost):** contacting the riskiest **10%** of customers reaches **43%** of all churners; the riskiest **20%** reaches **65%**.
 
 <p float="left">
   <img src="outputs/model_comparison.png" width="58%" />
